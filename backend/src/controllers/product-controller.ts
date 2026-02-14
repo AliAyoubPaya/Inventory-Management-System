@@ -68,8 +68,8 @@ export const createProduct = async (
 
 export const getProducts = async (req: Request, res: Response) => {
   try {
-    const page = Number(req.query.page) || 1;
-    const limit = Number(req.query.limit) || 10;
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 10));
     const category = req.query.category as string;
     const supplier = req.query.supplier as string;
 
@@ -126,8 +126,8 @@ export const updateProduct = async (
       });
     }
 
-    const product = await Product.findByIdAndUpdate(
-      req.params.id,
+    const product = await Product.findOneAndUpdate(
+      { _id: req.params.id, isDeleted: false },
       parsed.data,
       { new: true }
     );

@@ -110,6 +110,12 @@ export const login = async (
       success: true,
       message: "Login successful",
       token,
+      data: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
     });
   } catch (error) {
     return res.status(500).json({
